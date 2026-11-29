@@ -1,4 +1,5 @@
 import { getDictionary } from '@/lib/i18n';
+import { LANDING_CONTENT, LANDING_KEYS, LANDING_LOCALES, LANDING_SLUG } from '@/lib/landing';
 import { SITE_URL } from '@/lib/site';
 import { TELEGRAM_URL } from '@/lib/telegram';
 
@@ -72,6 +73,26 @@ export function GET(): Response {
     '',
     t.footer.disclaimer,
     '',
+    // The local pages hold the facts people actually ask assistants about —
+    // cash, which cities, how to book — so they are included verbatim, in the
+    // language they are written in, rather than paraphrased into English.
+    '# Local pages for Serbia',
+    '',
+    ...LANDING_LOCALES.flatMap((locale) =>
+      LANDING_KEYS.flatMap((key) => {
+        const page = LANDING_CONTENT[locale][key];
+        return [
+          `## ${page.h1}`,
+          '',
+          `Source: ${SITE_URL}/${locale}/${LANDING_SLUG[locale][key]}`,
+          '',
+          page.intro,
+          '',
+          ...page.sections.flatMap((s) => [`### ${s.heading}`, '', ...s.body.flatMap((p) => [p, ''])]),
+          ...page.faq.flatMap((item) => [`### ${item.q}`, '', item.a, '']),
+        ];
+      }),
+    ),
   ];
 
   return new Response(sections.join('\n'), {

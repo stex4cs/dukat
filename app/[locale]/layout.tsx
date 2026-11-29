@@ -58,6 +58,15 @@ function toLocale(value: string): Locale {
   return isLocale(value) ? value : defaultLocale;
 }
 
+/**
+ * Open Graph wants language_TERRITORY. A BCP 47 tag with a script subtag
+ * (sr-Latn-RS) would otherwise become "sr_Latn-RS", which parsers reject.
+ */
+function ogLocale(intl: string): string {
+  const parts = intl.split('-');
+  return `${parts[0]}_${parts[parts.length - 1]}`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -90,10 +99,10 @@ export async function generateMetadata({
       title: t.meta.shareTitle,
       description: t.meta.description,
       url: canonicalFor(locale),
-      locale: localeMeta[locale].intl.replace('-', '_'),
+      locale: ogLocale(localeMeta[locale].intl),
       alternateLocale: locales
         .filter((code) => code !== locale)
-        .map((code) => localeMeta[code].intl.replace('-', '_')),
+        .map((code) => ogLocale(localeMeta[code].intl)),
     },
     twitter: {
       card: 'summary_large_image',
