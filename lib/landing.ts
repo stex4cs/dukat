@@ -82,6 +82,13 @@ const SR: Record<LandingKey, LandingPage> = {
       'DUKAT otkupljuje USDT uz isplatu u gotovini u Beogradu, Novom Sadu i Nišu. Kurs se dogovara lično za svaki iznos, a u njemu je sve — nema provizije povrh kursa.',
     sections: [
       {
+        heading: 'Kripto menjačnica u Beogradu?',
+        body: [
+          'Ko traži kripto menjačnicu u Beogradu obično želi isto: da proda USDT i dobije keš, brzo i po jasnom kursu. DUKAT to radi kao privatni desk — bez šaltera i bez reda, uz dogovoren termin i kurs za vaš konkretan iznos.',
+          'Razlika je u iznosima. Desk je namenjen većim transakcijama koje se kotiraju pojedinačno, a ne sitnoj zameni.',
+        ],
+      },
+      {
         heading: 'Kako izgleda otkup',
         body: [
           'Javite se na Telegram ili WhatsApp i recite koju valutu prodajete i u kom iznosu. Dobijate kurs za taj konkretan iznos, u poruci.',
@@ -145,6 +152,12 @@ const SR: Record<LandingKey, LandingPage> = {
       'DUKAT prodaje USDT klijentima koji kupuju veće iznose. Kurs se dogovara lično, a u njemu je sve — nema provizije povrh kursa.',
     sections: [
       {
+        heading: 'Kripto menjačnica za kupovinu USDT?',
+        body: [
+          'Ko traži kripto menjačnicu obično želi da kupi USDT brzo i po jasnom kursu. DUKAT to radi kao privatni desk: kurs dobijate za svoj iznos, a uplata ide u kešu uz dogovoren termin ili, za manje iznose, bankovnim prenosom.',
+        ],
+      },
+      {
         heading: 'Kako izgleda kupovina',
         body: [
           'Javite se na Telegram ili WhatsApp sa iznosom koji želite da kupite. Dobijate kurs za taj iznos i dogovaramo način uplate.',
@@ -198,6 +211,13 @@ const RU: Record<LandingKey, LandingPage> = {
     intro:
       'DUKAT выкупает USDT с выдачей наличных в Белграде, Нови-Саде и Нише. Курс согласуется лично под каждую сумму, и в нём уже всё — комиссии сверху нет.',
     sections: [
+      {
+        heading: 'Обменник USDT в Белграде?',
+        body: [
+          'Кто ищет обменник USDT в Белграде, обычно хочет одного: обменять USDT на наличные быстро и по понятному курсу. DUKAT делает это как частный деск — без кассы и очереди, по записи и с курсом под вашу сумму.',
+          'Разница в объёмах. Деск работает с крупными сделками, которые котируются отдельно, а не с мелким обменом.',
+        ],
+      },
       {
         heading: 'Как проходит обмен',
         body: [
